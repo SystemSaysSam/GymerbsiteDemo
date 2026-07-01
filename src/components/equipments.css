@@ -1,0 +1,158 @@
+.equipment-section {
+    background: #0a0a0a;
+    padding: 96px 40px;
+    box-sizing: border-box;
+    color: white;
+}
+
+.equipment-header {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.equipment-tag {
+    color: #e67d22;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.equipment-title {
+    font-size: 48px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+.equipment-subtitle {
+    font-size: 15px;
+    opacity: 0.6;
+    margin: 0;
+}
+
+/* ── GRID ── */
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+}
+
+/* ── CARD ── */
+.eq-card {
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;        /* ADD */
+    text-align: center;         /* ADD */
+    padding: 32px 24px;         /* ADD */
+    gap: 16px;                  /* ADD */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.eq-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(255, 140, 0, 0.1);
+    border-color: rgba(255, 140, 0, 0.25);
+}
+
+/* ── ICON — replace eq-image-wrap ── */
+.eq-icon-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(230, 125, 34, 0.1);
+    color: #e67d22;
+    font-size: 40px;            /* BIG icon */
+    transition: transform 0.3s ease, background 0.3s ease;
+    flex-shrink: 0;
+}
+
+.eq-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.eq-card:hover .eq-icon-wrap {
+    transform: scale(1.15);
+    background: rgba(230, 125, 34, 0.18);
+}
+
+/* ── INFO ── */
+.eq-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.eq-name {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+}
+
+.eq-trains {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e67d22;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.eq-desc {
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.55;
+    margin: 0;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+    .equipment-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .equipment-title {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .equipment-section {
+        padding: 64px 24px;
+    }
+
+    .equipment-title {
+        font-size: 28px;
+    }
+
+    .equipment-header {
+        margin-bottom: 40px;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

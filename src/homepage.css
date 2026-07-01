@@ -1,0 +1,271 @@
+.hero-section {
+    position: relative;
+    min-height: calc(100vh - 91px);
+    overflow: hidden;
+}
+
+.hero-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.9),
+        rgba(0, 0, 0, 0)
+    );
+    z-index: 1;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 140, 0, 0.15),   /* slightly more visible */
+        rgba(255, 140, 0, 0) 70%
+    );
+    top: 50%;
+    left: 28%;                      /* shifted left, behind the text */
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.hero-bg-desktop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-content {
+    width: min(1200px, 90%);
+    min-height: calc(100vh - 91px);
+    margin: 0 auto;
+    padding: 64px 0;                /* NEW: breathing room top/bottom */
+    display: flex;
+    color: white;
+    justify-content: space-between;
+    align-items: stretch;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+.hero-title {
+    font-size: 88px;
+    line-height: 0.95;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0 0 16px 0;            /* FIX: was 20px, reset top margin too */
+}
+
+/* NEW: accent on LIMITS */
+.hero-title--accent {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 32px;  
+    width: 80%;         /* extra gap before description */
+}
+
+.hero-title--accent::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgb(255, 140, 0);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: slideIn 0.6s ease 0.3s forwards;
+}
+
+@keyframes slideIn {
+    to { transform: scaleX(1); }
+}
+
+.hero-description {
+    max-width: 460px;
+    font-size: 18px;
+    line-height: 1.6;
+    opacity: 0.85;
+    margin: 0 0 32px 0;            /* FIX: was no margin, now gaps before CTA */
+}
+
+/* NEW: CTA button group */
+.hero-cta-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.hero-cta-primary {
+    padding: 14px 32px;
+    background-color: rgb(255, 140, 0);
+    color: black;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 140, 0, 0.4);
+}
+
+.hero-cta-secondary {
+    padding: 14px 32px;
+    background-color: transparent;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-cta-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.hero-details {
+    flex: 1;
+    max-width: 520px;
+    display: flex;                  /* NEW */
+    flex-direction: column;         /* NEW */
+    justify-content: center;   
+}
+
+.hero-photo {
+    flex: 1;
+    position: absolute;        /* KEY: take it out of flow */
+    bottom: 0;                 /* stick to bottom of hero-section */
+    right: 10%;                /* adjust this to position left/right */
+    z-index: 2;
+    display: flex;
+    transform: scale(1);
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* NEW: shadow behind athlete image */
+.hero-image {
+    height: calc(100vh - 91px);              /* fixed height, not max-height */
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.6))
+            drop-shadow(0 0 24px rgba(255, 140, 0, 0.12));
+    transition: filter 0.3s ease;
+}
+
+.hero-image:hover {
+    filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.7))
+            drop-shadow(0 0 32px rgba(255, 140, 0, 0.2));
+}
+
+/* ── TABLET 1024px ── */
+@media (max-width: 1024px) {
+    .hero-title {
+        font-size: 64px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-image {
+        height: calc(100vh - 91px);
+        opacity: 0.5;  /* fade athlete on tablet so text is readable */
+    }
+
+    .hero-photo {
+        right: 2%;
+    }
+}
+
+/* ── MOBILE 768px ── */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 100svh;
+    }
+
+    .hero-content {
+        width: 90%;
+        padding: 48px 0;
+        min-height: 100svh;
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        margin: 0 0 8px 0;
+    }
+
+    .hero-title--accent {
+        margin-bottom: 24px;
+        width: 100%;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        margin: 0 0 24px 0;
+    }
+
+    .hero-cta-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hero-cta-primary,
+    .hero-cta-secondary {
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+
+    /* athlete fades to background on mobile */
+    .hero-photo {
+        right: -10%;
+        z-index: 1;
+    }
+
+    .hero-image {
+        height: 100svh;
+        opacity: 0.3;   /* very faded — text is the focus on mobile */
+    }
+
+    .hero-gradient {
+        background: linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.95),  /* stronger gradient on mobile */
+            rgba(0, 0, 0, 0.4)
+        );
+    }
+}
+
+/* ── SMALL MOBILE 480px ── */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        max-width: 100%;
+    }
+}

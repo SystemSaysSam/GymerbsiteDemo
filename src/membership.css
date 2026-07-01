@@ -1,0 +1,256 @@
+.membership-section {
+    background: #0a0a0a;
+    padding: 96px 40px;
+    box-sizing: border-box;
+    color: white;
+}
+
+.membership-header {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.membership-tag {
+    color: #e67d22;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.membership-title {
+    font-size: 48px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+.membership-subtitle {
+    font-size: 15px;
+    opacity: 0.6;
+    margin: 0;
+}
+
+/* ── CARDS GRID ── */
+.membership-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    align-items: start;
+}
+
+/* ── BASE CARD ── */
+.plan-card {
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.plan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5),
+                0 0 24px rgba(255, 140, 0, 0.08);
+    border-color: rgba(255, 140, 0, 0.2);
+}
+
+/* ── FEATURED CARD ── */
+.plan-card--featured {
+    background: #161616;
+    border-color: rgba(255, 140, 0, 0.4);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5),
+                0 0 32px rgba(255, 140, 0, 0.12);
+    transform: translateY(-8px);  /* slightly elevated by default */
+}
+
+.plan-card--featured:hover {
+    transform: translateY(-14px);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(255, 140, 0, 0.2);
+    border-color: rgba(255, 140, 0, 0.6);
+}
+
+/* ── BADGE ── */
+.plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e67d22;
+    color: black;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 16px;
+    border-radius: 99px;
+    white-space: nowrap;
+}
+
+/* ── PLAN TOP ── */
+.plan-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plan-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #e67d22;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.plan-name {
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.price-amount {
+    font-size: 40px;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+}
+
+.price-period {
+    font-size: 14px;
+    opacity: 0.5;
+}
+
+/* ── FEATURES LIST ── */
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.plan-features li {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.85;
+}
+
+.plan-features li.disabled {
+    opacity: 0.3;
+    text-decoration: line-through;
+}
+
+/* ── CTA BUTTONS ── */
+.plan-cta {
+    width: 100%;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.plan-cta--basic {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.plan-cta--basic:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+}
+
+.plan-cta--featured {
+    background: #e67d22;
+    color: black;
+}
+
+.plan-cta--featured:hover {
+    background: #f08c35;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(230, 125, 34, 0.45);
+}
+
+.plan-cta--elite {
+    background: white;
+    color: black;
+}
+
+.plan-cta--elite:hover {
+    background: #e67d22;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 140, 0, 0.35);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+    .membership-cards {
+        gap: 16px;
+    }
+
+    .plan-card {
+        padding: 32px 24px;
+    }
+
+    .price-amount {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .membership-section {
+        padding: 64px 24px;
+    }
+
+    .membership-title {
+        font-size: 32px;
+    }
+
+    .membership-header {
+        margin-bottom: 48px;
+    }
+
+    .membership-cards {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    /* reset the elevation on mobile */
+    .plan-card--featured {
+        transform: none;
+    }
+
+    .plan-card--featured:hover {
+        transform: translateY(-6px);
+    }
+}
